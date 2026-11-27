@@ -6,7 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Підсумковий бліц: функції</title>
+<title>Бліц: графіки, перетворення, квадратична функція</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap">
 <style>
 /* Один стовпчик-«зошит»: питання по одному, прогрес угорі, малюнок над варіантами */
@@ -125,11 +125,8 @@ input.num.act{border-color:var(--acc)}
 .bar.nums button.bad{background:var(--bad);border-color:var(--bad);color:var(--card)}
 .bar.nums button.cur{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
 .bar.nums button:disabled{cursor:default}
-@media (max-width:480px){.bar.nums{gap:3px}.bar.nums button{font-size:14px;height:32px}}
-.opts.figs{grid-template-columns:1fr 1fr}
-.opts.figs .opt{flex-direction:column;align-items:stretch;gap:2px;padding:6px}
-.opts.figs .opt svg{display:block;width:100%;height:auto}
-.opts .gl,.con .gl{font-size:14px;color:var(--muted);font-weight:700}
+@media (max-width:480px){.bar.nums button{font-size:14px;height:32px;border-radius:7px}}
+.opts.two.g{grid-template-columns:1fr 1fr!important}.opts.g .opt{padding:8px}.opts.g .opt svg:not(.sg){max-width:100%;height:auto}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 .fm{font-family:var(--math);white-space:nowrap;font-size:1.06em}
 .fm i{font-style:italic}
@@ -142,6 +139,8 @@ input.num.act{border-color:var(--acc)}
 .form input.num{width:72px;padding:2px 6px;margin:0 2px}
 .form .fr input.num{width:64px;margin:2px}
 .form .ln{display:block}
+.form table input.num{width:50px;padding:2px;margin:0}
+@media (max-width:480px){.form table input.num{width:42px;font-size:18px}.form table td{padding:3px 2px!important}}
 .tx{font-size:19px;line-height:2.1}
 @media (max-width:480px){.form{font-size:19px}.form input.num{width:56px}.form .fr input.num{width:52px}}
 .tx select{font-size:17px;padding:3px 6px;margin:0 2px}
@@ -153,7 +152,7 @@ input.num.act{border-color:var(--acc)}
 .con{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
 .con .col{display:flex;flex-direction:column;gap:8px}
 .con .opt{justify-content:space-between;font-size:20px;padding:8px 12px;min-height:50px}
-.con .opt svg{display:block;max-width:100%;height:auto}
+.con .opt svg:not(.sg){display:block;max-width:100%;height:auto}
 .con .opt .pn{flex:none;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font:700 14px var(--font);color:#fff;font-style:normal}
 .con .opt.act{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .con.g2{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.con.g2 .col+.col{display:grid;grid-template-columns:1fr 1fr;align-content:start}
@@ -171,9 +170,9 @@ input.num.act{border-color:var(--acc)}
 </style>
 <div class="wrap">
 <header>
-  <div class="top"><div class="eyebrow">Алгебра 9 · Функції · Підсумковий бліц</div><div class="timer" id="timer">0:00</div></div>
-  <h1>Функції: властивості, перетворення графіків, квадратична функція</h1>
-  <div class="hint">20 завдань різного типу: відповідність, розподіл на групи, вибір у тексті, вибір графіка, побудова на координатній площині, введення чисел, пропуски в розв’язанні, кілька правильних відповідей, послідовність кроків, правда/неправда. Номери вгорі — щоб перейти до будь-якого завдання.</div>
+  <div class="top"><div class="eyebrow">Алгебра 9 · Функції · Бліц</div><div class="timer" id="timer">0:00</div></div>
+  <h1>Графіки функцій, перетворення графіків, квадратична функція</h1>
+  <div class="hint">20 завдань різного типу: відповідність формул і графіків, вибір у тексті, побудова на координатній площині, обчислення з пропусками, кілька правильних відповідей, послідовність кроків. Номери вгорі — щоб перейти до будь-якого завдання.</div>
 </header>
 <div class="hint" id="who" hidden style="font-weight:700;color:var(--ink)"></div>
 <div class="bar" id="bar"></div>
@@ -199,7 +198,7 @@ const PT=(x,y)=>M(`(${mn(x)};&nbsp;${mn(y)})`);
 const IN='[]';
 const SUB=(v,s)=>`${v}<sub>${s}</sub>`;
 const X0=FX(SUB('x','0')),Y0=FX(SUB('y','0'));
-const TOP={gr:'Види функцій і графіки',vl:'Властивості функцій',tr:'Перетворення графіків',qf:'Квадратична функція',tf:'Теорія'};
+const TOP={gr:'Графіки функцій',tr:'Перетворення графіків',qf:'Квадратична функція',tf:'Теорія'};
 const LET=['A','B','C','D','E','K','M','N','P','T'];
 
 /* y = ax² + bx + c як текст */
@@ -227,7 +226,6 @@ function plane(o){const{X,Y,c,P}=pmap(o),w=(o.x1-o.x0)*c+2*P,h=(o.y1-o.y0)*c+2*P
  for(const k of o.polys||[]){s+=`<polyline points="${k.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" style="stroke:var(${k.c});stroke-width:${k.w||3.5}${k.dash?';stroke-dasharray:8 6':''}" stroke-linejoin="round" stroke-linecap="round"/>`;
   if(k.dots)k.pts.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" style="fill:var(${k.c})"/>`)}
  s+='</g>';
- for(const k of o.marks||[])s+=`<circle cx="${X(k.p[0])}" cy="${Y(k.p[1])}" r="5" style="fill:var(${k.c})"/>`;
  for(const k of o.labels||[])s+=`<text x="${X(k.p[0])}" y="${Y(k.p[1])}" font-size="18" font-family="Georgia,serif" font-style="italic" text-anchor="middle" style="fill:var(${k.c})">${k.t}</text>`;
  return `<svg class="${o.cls||''}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Координатна площина">${s}<g class="ug"></g></svg>`}
 const big=(extra)=>Object.assign({x0:-6,x1:6,y0:-6,y1:6,cell:28},extra);
@@ -319,12 +317,24 @@ function qAxes(){let a,r1,r2;do{a=pick([1,-1]);r1=R(-5,4);r2=R(r1+1,5)}while(r1=
   why:`З віссю ${FX('Oy')}: ${FX('x = 0')}, ${FX('y = c = '+mn(c))}, точка ${PT(0,c)}.<br>З віссю ${FX('Ox')}: ${FX('y = 0')}, ${FX(poly(a,b,c).slice(4)+' = 0')};<br>${FX('D = '+pp(b)+'² − 4·'+pp(a)+'·'+pp(c)+' = '+mn(D))};<br>${FX(SUB('x','1')+' = ')}${FR(FX(mn(-b)+' − '+sd),FX(mn(2*a)))} = ${FX(mn(a>0?r1:r2))}, ${FX(SUB('x','2')+' = ')}${FR(FX(mn(-b)+' + '+sd),FX(mn(2*a)))} = ${FX(mn(a>0?r2:r1))}.<br>Відповідь: ${PT(0,c)}, ${PT(r1,0)}, ${PT(r2,0)}.`}}
 
 /* 8. Побудова: вершина і точки параболи */
-function qBuildParab(){const a=pick([1,-1]);const x0=R(-3,3);const y0=a>0?R(-5,1):R(-1,5);const b=-2*a*x0,c=a*x0*x0+y0;
+function qBuildParab(){let a,x0,y0,b,c;do{a=pick([1,-1]);x0=pick([-3,-2,-1,1,2,3]);y0=a>0?R(-5,1):R(-1,5);b=-2*a*x0;c=a*x0*x0+y0}while(!c||!y0);
  const f=x=>a*(x-x0)**2+y0,xs=[x0-2,x0-1,x0,x0+1,x0+2],S=xs.map(x=>[x,f(x)]);
- return{type:'pts',topic:'qf',tag:'побудова',q:`Побудуй графік функції ${FX(poly(a,b,c))}: постав на сітці вершину параболи і ще чотири її точки з абсцисами ${M(X0+' − 2')}, ${M(X0+' − 1')}, ${M(X0+' + 1')}, ${M(X0+' + 2')}.`,
-  pl:big({}),k:5,ans:S,sol:(X,Y)=>`<path d="${curvePath(f,{x0:-6,x1:6,y0:-6,y1:6},X,Y,-6,6,0)}" fill="none" style="stroke:var(--ok);stroke-width:3;stroke-dasharray:8 6"/>`,
-  why:`${X0} = ${FR(FX('−'+pp(b)),FX('2·'+pp(a)))} = ${FX(mn(x0))}, ${Y0} = ${FX('y('+mn(x0)+') = '+mn(y0))}. Вершина ${PT(x0,y0)}. Вітки напрямлені ${a>0?'вгору':'вниз'}, бо ${FX('a '+(a>0?'&gt;':'&lt;')+' 0')}.<br>`+
-   `<table style="border-collapse:collapse;margin-top:6px;font-family:var(--math)"><tr><td style="padding:2px 8px;border:1px solid currentColor"><i>x</i></td>${S.map(p=>`<td style="padding:2px 8px;border:1px solid currentColor">${mn(p[0])}</td>`).join('')}</tr><tr><td style="padding:2px 8px;border:1px solid currentColor"><i>y</i></td>${S.map(p=>`<td style="padding:2px 8px;border:1px solid currentColor">${mn(p[1])}</td>`).join('')}</tr></table>`}}
+ const td='style="padding:3px 6px;border:1px solid var(--line);text-align:center"';
+ const tab=`<table style="border-collapse:collapse;font-family:var(--math);font-size:19px;margin:4px 0"><tr><td ${td}><i>x</i></td>${xs.map(x=>`<td ${td}>${mn(x)}</td>`).join('')}</tr><tr><td ${td}><i>y</i></td>${xs.map(()=>`<td ${td}>${IN}</td>`).join('')}</tr></table>`;
+ const H=t=>`<span class="ln" style="font-family:var(--font);font-size:15px;font-weight:700;color:var(--muted);line-height:1.4;margin-top:6px">${t}</span>`;
+ return{type:'combo',topic:'qf',tag:'побудова за кроками',q:`Побудуй графік функції ${FX(poly(a,b,c))}, виконуючи кроки по черзі.`,
+  form:H('Крок 1. Коефіцієнти і напрям віток')+`<span class="ln">${FX('a = ')}${IN}, ${FX('b = ')}${IN}, ${FX('c = ')}${IN}</span><span class="ln">вітки параболи напрямлені {0}</span>`+
+   H('Крок 2. Вершина параболи')+`<span class="ln">${X0} = ${FR(FX('−b'),FX('2a'))} = ${IN}, &nbsp;${Y0} = ${FX('y('+SUB('x','0')+')')} = ${IN}</span>`+
+   H('Крок 3. Вісь симетрії')+`<span class="ln">${FX('x = ')}${IN}</span>`+
+   H('Крок 4. Точка перетину з віссю Oy')+`<span class="ln">${M('(0;&nbsp;'+IN+')')}</span>`+
+   H('Крок 5. Таблиця значень (точки, симетричні відносно осі)')+`<span class="ln">${tab}</span>`+
+   '',step6:H('Крок 6. Постав точки з таблиці на сітці. Після перевірки з’явиться парабола.'),
+  sel:[{o:['вгору','вниз'],ans:a>0?'вгору':'вниз'}],nans:[a,b,c,x0,y0,x0,c,...S.map(p=>p[1])],
+  pl:big({}),k:5,pans:S,sol:(X,Y)=>`<path d="${curvePath(f,{x0:-6,x1:6,y0:-6,y1:6},X,Y,-6,6,0)}" fill="none" style="stroke:var(--ok);stroke-width:3;stroke-dasharray:8 6"/>`,
+  why:`Крок 1: ${FX(`a = ${mn(a)}, b = ${mn(b)}, c = ${mn(c)}`)}; ${FX('a '+(a>0?'&gt;':'&lt;')+' 0')}, тому вітки напрямлені ${a>0?'вгору':'вниз'}.<br>`+
+   `Крок 2: ${X0} = ${FR(FX('−'+pp(b)),FX('2·'+pp(a)))} = ${FX(mn(x0))}; ${Y0} = ${FX(`${a===1?'':'−'}${pp(x0)}² ${b<0?'−':'+'} ${Math.abs(b)}·${pp(x0)}${sh('',c)} = ${mn(y0)}`)}. Вершина ${PT(x0,y0)}.<br>`+
+   `Крок 3: вісь симетрії ${FX('x = '+mn(x0))}.<br>Крок 4: ${FX('x = 0')}, ${FX('y = c = '+mn(c))}, точка ${PT(0,c)}.<br>`+
+   `Крок 5: ${S.map(p=>FX('y('+mn(p[0])+') = '+mn(p[1]))).join('; ')}.<br>Крок 6: точки ${S.map(p=>PT(...p)).join(', ')}; сполучаємо їх плавною лінією (зелений пунктир).`}}
 
 /* 9. Знаки a, b, c, D за графіком */
 function qSigns(){let a,m,n,c;do{a=pick([1,-1,.5,-.5]);m=pick([-3,-2,-1,1,2,3]);n=R(-4,4);c=a*m*m+n}while(!c||Math.abs(c)>5.5||Math.abs(n)>5);
@@ -347,8 +357,7 @@ function qProps(){const a=pick([1,-1]),m=R(-2,2),d=pick([1,2]),n=-a*d*d,r1=m-d,r
   [up?`Найменше значення функції ${FX(SUB('y','min')+' = '+ns)}.`:`Найбільше значення функції ${FX(SUB('y','max')+' = '+ns)}.`,up?`Найменше значення функції ${FX(SUB('y','min')+' = '+ms)}.`:`Найбільше значення функції ${FX(SUB('y','max')+' = '+ms)}.`],
   [`${FX('y '+(up?'&lt;':'&gt;')+' 0')}, якщо ${M(`${I('x')}&nbsp;∈&nbsp;(${mn(r1)};&nbsp;${mn(r2)})`)}.`,`${FX('y '+(up?'&gt;':'&lt;')+' 0')}, якщо ${M(`${I('x')}&nbsp;∈&nbsp;(${mn(r1)};&nbsp;${mn(r2)})`)}.`]]).slice(0,5);
  /* у кожного твердження з парою «правильне/хибне» перевіряємо, що хибне справді хибне */
- let tr;do tr=props.map(()=>Math.random()<.5);while(tr.filter(Boolean).length<2||tr.filter(Boolean).length>4);
- props.forEach((p,i)=>{if(!tr[i]&&p[1]===p[0])tr[i]=true});
+ let tr;do{tr=props.map(p=>p[1]===p[0]||Math.random()<.5)}while(tr.filter(Boolean).length<2||tr.filter(Boolean).length>4);
  const opts=props.map((p,i)=>tr[i]?p[0]:p[1]);
  return{type:'multi',topic:'qf',tag:'кілька відповідей',wide:1,q:'На малюнку — графік квадратичної функції. Познач <b>усі</b> правильні твердження.',
   fig:plane(big({y0:-5,y1:5,curves:[{f,c:'--acc'}]})),opts,ans:tr.map((t,i)=>t?i:-1).filter(i=>i>=0),
@@ -382,92 +391,88 @@ function qTF(){const rows=shuffle(tfPool()).slice(0,4).map(t=>({st:t[0],o:['Пр
  return{type:'seg',topic:'tf',tag:'правда / неправда',q:'Правда чи неправда? Вибери для кожного твердження.',rows,
   why:rows.map((r,i)=>`${i+1}) ${r.w[0].toUpperCase()+r.w.slice(1)}`).join('<br>')}}
 
-/* ===== додаткові завдання підсумкового бліцу ===== */
-const lin=(k,l,rev)=>{if(!k)return 'y = '+mn(l);const cs=Math.abs(k)===1?'':String(Math.abs(k));
- if(rev&&l)return `y = ${mn(l)} ${k>0?'+':'−'} ${cs}x`;
- return `y = ${k<0?'−':''}${cs}x`+(l?` ${l>0?'+':'−'} ${Math.abs(l)}`:'')};
-const IV=(lb,a,b,rb)=>M(`${lb}${a};&nbsp;${b}${rb}`);
-const MARK=(p,c='--acc')=>({p,c});
 
-/* 3. Розподіл на групи: вид функції */
-function qGroups(){const G=['лінійна','квадратична','обернена пропорційність'];
- const pool=[
-  [[FX('y = 3x − 1'),0],[FX('y = 5 − 2x'),0],[FX('y = ')+FR(FX('x'),FX('4')),0],[FX('y = −7'),0],[FX('y = 0,5x + 2'),0],[FX('y = −x')],0],
-  [[FX('y = 2x² − x'),1],[FX('y = (x − 1)²'),1],[FX('y = 3 − x²'),1],[FX('y = −x² + 4x'),1],[FX('y = ')+FR(FX('x²'),FX('2')),1]],
-  [[FX('y = ')+FR(FX('6'),FX('x')),2],[FX('y = −')+FR(FX('5'),FX('x')),2],[FX('y = ')+FR(FX('12'),FX('x')),2],[FX('y = −')+FR(FX('1'),FX('x')),2]]];
- const rows=shuffle([...shuffle(pool[0]).slice(0,2),...shuffle(pool[1]).slice(0,2),...shuffle(pool[2]).slice(0,R(1,2))]);
- return{type:'seg',topic:'gr',tag:'розподіл на групи',q:'Розподіли функції на групи: для кожної формули вибери вид функції.',
-  rows:rows.map(r=>({st:r[0],o:G,ans:r[1]})),
-  why:`Лінійна: ${FX('y = kx + l')} (зокрема ${FX('y = ')+FR(FX('x'),FX('4'))} = ${FX('0,25x')}, а ${FX('y = −7')} — це ${FX('k = 0')}).<br>Квадратична: ${FX('y = ax² + bx + c')}, ${FX('a ≠ 0')}.<br>Обернена пропорційність: ${FX('y = ')+FR(FX('k'),FX('x'))}, ${FX('k ≠ 0')}.<br>`+rows.map(r=>`${r[0]} — ${G[r[1]]}`).join('; ')+'.'}}
+/* ======== ДОДАТКОВІ ЗАВДАННЯ (версія на 20) ======== */
+const mini=(o)=>plane(Object.assign({x0:-5,x1:5,y0:-5,y1:5,cell:15,pad:12,small:1},o));
+const optFig=(L,svg)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:2px;width:100%"><b style="font-family:var(--font);font-size:16px;align-self:flex-start">${L})</b>${svg}</span>`;
 
-/* 4. Область визначення за формулою */
-function qDomainF(){let h,cand,why;
- if(Math.random()<.5){let a,b;do{a=R(1,5);b=pick([-4,-3,-2,2,3,4,5,6])}while(b===-a||a===b);
-  const den=`x ${b>0?'−':'+'} ${Math.abs(b)}`;h=FX('y = ')+FR(FX(`x + ${a}`),FX(den));
-  const U=t=>M(`(−∞;&nbsp;${mn(t)})&nbsp;∪&nbsp;(${mn(t)};&nbsp;+∞)`);cand=[U(b),U(-a),U(-b),IV('(',mn(b),'+∞',')')];
-  why=`На нуль ділити не можна, тому знаменник не дорівнює нулю:<br>${FX(den+' ≠ 0')}<br>${FX('x ≠ '+mn(b))}<br>Відповідь: ${FX('D(y)')} = ${U(b)}.`}
- else{const k=pick([2,3,4]),t=pick([-3,-2,-1,1,2,3]),c=k*t,ex=`${k}x ${c>0?'−':'+'} ${Math.abs(c)}`;h=FX('y = ')+RT(FX(ex));
-  cand=[IV('[',mn(t),'+∞',')'),IV('(',mn(t),'+∞',')'),IV('(','−∞',mn(t),']'),IV('[',mn(c),'+∞',')')];
-  why=`Підкореневий вираз має бути невід’ємним:<br>${FX(ex+' ≥ 0')}<br>${FX(`${k}x ≥ ${mn(c)}`)}<br>${FX('x ≥ '+mn(t))}<br>Відповідь: ${FX('D(y)')} = ${cand[0]}.`}
- const o=shuffle([0,1,2,3]);
- return{type:'choice',topic:'vl',tag:'одна відповідь',two:1,q:`Знайди область визначення функції ${h}.`,opts:o.map(i=>cand[i]),ans:o.indexOf(0),why}}
+/* k для гіперболи через точку */
+function qKpoint(){let x,y;do{x=pick([-4,-3,-2,-1,1,2,3,4]);y=pick([-5,-4,-3,-2,-1,1,2,3,4,5])}while(Math.abs(x*y)<2);const k=x*y,[P]=LET.slice(0,1);
+ return{type:'num',topic:'gr',tag:'обчислення',q:`Графік функції ${FX('y = ')}${FR(FX('k'),FX('x'))} проходить через точку ${PC('A',x,y)}. Знайди ${FX('k')}.`,
+  form:`${FX('k = ')}${IN}`,ans:[k],
+  why:`Підставляємо координати точки у формулу: ${FX(mn(y)+' = ')}${FR(FX('k'),FX(mn(x)))}, звідси ${FX('k = '+mn(y)+'·'+pp(x)+' = '+mn(k))}.`}}
 
-/* 5. Область визначення і область значень за графіком */
-function qDE(){let P;do{P=[];let x=R(-6,-4);P.push([x,R(-4,4)]);while(true){const nx=x+R(1,3);if(nx>6||P.length>=6)break;let y;do y=R(-4,4);while(y===P[P.length-1][1]);P.push([nx,y]);x=nx}}
- while(P.length<4||P[P.length-1][0]<2||Math.max(...P.map(p=>p[1]))-Math.min(...P.map(p=>p[1]))<4);
- if(Math.random()<.5)P=P.map(p=>[-p[0],p[1]]).reverse();
- const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys);
- return{type:'num',topic:'vl',tag:'кілька полів',q:'На малюнку — графік функції '+FX('y = f(x)')+'. Запиши її область визначення і область значень.',
-  fig:plane(big({y0:-5,y1:5,polys:[{pts:P,c:'--acc'}],marks:[MARK(P[0]),MARK(P[P.length-1])]})),
-  form:`<span class="ln">${FX('D(f)')} = ${M('['+IN+';&nbsp;'+IN+']')}</span><span class="ln">${FX('E(f)')} = ${M('['+IN+';&nbsp;'+IN+']')}</span>`,ans:[a,b,lo,hi],
-  why:`Область визначення — проєкція графіка на вісь ${FX('Ox')}: ${FX('x')} змінюється від ${mn(a)} до ${mn(b)}, тому ${FX('D(f)')} = ${IV('[',mn(a),mn(b),']')}.<br>Область значень — проєкція графіка на вісь ${FX('Oy')}: найменше значення ${mn(lo)}, найбільше ${mn(hi)}, тому ${FX('E(f)')} = ${IV('[',mn(lo),mn(hi),']')}.`}}
+/* область визначення і значень за графіком */
+function qDomRange(){let a,b,P;do{a=R(-5,-1);b=R(1,5);const n=R(3,4),xs=[a];let x=a;while(xs.length<n-1){x=R(x+1,b-1);if(x>=b)break;xs.push(x)}xs.push(b);
+  P=[...new Set(xs)].sort((u,v)=>u-v).map(x=>[x,R(-4,4)])}while(P.length<3||new Set(P.map(p=>p[1])).size<3||P.slice(1).every((p,i)=>p[1]===P[i][1]));
+ const ys=P.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ return{type:'num',topic:'gr',tag:'за графіком',q:'На малюнку — графік функції (ламана). Знайди область визначення і область значень функції.',
+  fig:plane(big({y0:-5,y1:5,polys:[{pts:P,c:'--acc',dots:1}]})),
+  form:`<span class="ln">${FX('D(y)')} = ${M('['+IN+';&nbsp;'+IN+']')}</span><span class="ln">${FX('E(y)')} = ${M('['+IN+';&nbsp;'+IN+']')}</span>`,ans:[a,b,lo,hi],
+  why:`Область визначення — усі абсциси точок графіка: від ${mn(a)} до ${mn(b)}, ${FX('D(y)')} = ${M(`[${mn(a)};&nbsp;${mn(b)}]`)}.<br>Область значень — усі ординати: від найменшої ${mn(lo)} до найбільшої ${mn(hi)}, ${FX('E(y)')} = ${M(`[${mn(lo)};&nbsp;${mn(hi)}]`)}.`}}
 
-/* 6. Нулі функції за формулою */
-function qZeros(){const k=pick([2,3,4,5]),t=pick([-4,-3,-2,-1,1,2,3,4]),c=k*t,L=lin(k,-c);
- const p=R(2,7)*pick([1,-1]),Q=`y = x² ${p>0?'−':'+'} ${Math.abs(p)}x`,r=[0,p].sort((u,v)=>u-v);
- return{type:'num',topic:'vl',tag:'введення чисел',q:'Знайди нулі функцій.',
-  form:`<span class="ln">${FX(L)}:&nbsp; ${FX('x = ')}${IN}</span><span class="ln">${FX(Q)}:&nbsp; ${FX(SUB('x','1')+' = ')}${IN}, ${FX(SUB('x','2')+' = ')}${IN}</span>`,ans:[t,r[0],r[1]],
-  hint:`Нулі другої функції записуй у порядку зростання: ${FX(SUB('x','1')+' &lt; '+SUB('x','2'))}.`,
-  why:`Нуль функції — значення ${FX('x')}, при якому ${FX('y = 0')}.<br>1) ${FX(L.slice(4)+' = 0')}<br>${FX(`${k}x = ${mn(c)}`)}<br>${FX('x = ')}${FR(FX(mn(c)),FX(String(k)))}<br>${FX('x = '+mn(t))}<br>2) ${FX(Q.slice(4)+' = 0')}<br>${FX(`x(x ${p>0?'−':'+'} ${Math.abs(p)}) = 0`)}<br>${FX('x = 0')} або ${FX('x = '+mn(p))}<br>Відповідь: ${FX('x = '+mn(t))}; ${FX(SUB('x','1')+' = '+mn(r[0]))}, ${FX(SUB('x','2')+' = '+mn(r[1]))}.`}}
+/* вибір графіка перетвореної функції */
+function qPickGraph(){const B=pick([[[-3,-1],[-1,2],[0,0],[2,1]],[[-2,1],[0,3],[1,1],[3,-1]],[[-3,2],[-1,-1],[1,0],[2,3]],[[-2,-2],[-1,1],[2,1],[3,3]]]);
+ const n=pick([1,2]);const TR=[
+  {h:'y = −f(x)',g:p=>[p[0],-p[1]],e:'симетрія відносно осі <i>Ox</i>: ордината змінює знак'},
+  {h:'y = f(−x)',g:p=>[-p[0],p[1]],e:'симетрія відносно осі <i>Oy</i>: абсциса змінює знак'},
+  {h:`y = f(x) + ${n}`,g:p=>[p[0],p[1]+n],e:`перенесення на ${n} од. вгору`},
+  {h:`y = f(x) − ${n}`,g:p=>[p[0],p[1]-n],e:`перенесення на ${n} од. вниз`},
+  {h:`y = f(x − ${n})`,g:p=>[p[0]+n,p[1]],e:`перенесення на ${n} од. праворуч`},
+  {h:`y = f(x + ${n})`,g:p=>[p[0]-n,p[1]],e:`перенесення на ${n} од. ліворуч`}];
+ const key=t=>JSON.stringify(B.map(t.g).sort((u,v)=>u[0]-v[0]||u[1]-v[1]));
+ const tr=pick(TR);const others=shuffle(TR.filter(t=>t!==tr&&key(t)!==key(tr)));const set=[tr,...others.slice(0,3)];
+ const ord=shuffle([0,1,2,3]),L=['А','Б','В','Г'];
+ return{type:'choice',topic:'tr',tag:'вибір графіка',two:1,g:1,q:`На малюнку — графік функції ${FX('y = f(x)')}. Який із графіків А–Г є графіком функції ${FX(tr.h)}?`,
+  fig:plane(big({x0:-5,x1:5,y0:-5,y1:5,polys:[{pts:B,c:'--acc',dots:1}]})),
+  opts:ord.map((k,i)=>optFig(L[i],mini({polys:[{pts:B,c:'--muted',dash:1,w:1.5},{pts:B.map(set[k].g),c:'--m1',w:3}]}))),ans:ord.indexOf(0),
+  why:`${FX(tr.h)} — ${tr.e}. Вершини ламаної: ${B.map(p=>PT(...p)+' → '+PT(...tr.g(p))).join(', ')}. Правильна відповідь: ${L[ord.indexOf(0)]} (пунктир на малюнках — графік ${FX('y = f(x)')}).`}}
 
-/* 7. Відповідність: властивість — проміжок */
-function qIntervals(){let x0,z,m,x1,yA,ym,yB;do{x0=R(-6,-5);z=x0+R(2,4);m=z+R(2,4);x1=m+R(2,4);yA=-R(2,4);ym=R(3,5);yB=R(1,ym-1)}while(x1>6||m>3);
- let P=[[x0,yA],[z,0],[m,ym],[x1,yB]];const s=pick([1,-1]);P=P.map(p=>[p[0],s*p[1]]);if(Math.random()<.5)P=P.map(p=>[-p[0],p[1]]).reverse();
- const A=P[0],B=P[3],Z=P.find(p=>p[1]===0),E=P.slice(1,3).find(p=>p[1]!==0);
- const left=IV('[',mn(A[0]),mn(Z[0]),')'),right=IV('(',mn(Z[0]),mn(B[0]),']'),m1=IV('[',mn(A[0]),mn(E[0]),']'),m2=IV('[',mn(E[0]),mn(B[0]),']');
- const pos=A[1]>0?left:right,neg=A[1]>0?right:left,inc=E[1]>A[1]?m1:m2,dec=E[1]>A[1]?m2:m1;
- const dis=IV('[',mn(Math.min(Z[0],E[0])),mn(Math.max(Z[0],E[0])),']');
- const corr=[pos,neg,inc,dec],Rr=shuffle([...corr,dis]);
- return{type:'connect',topic:'vl',tag:'відповідність',q:'На малюнку — графік функції '+FX('y = f(x)')+'. З’єднай кожну властивість із проміжком: натисни властивість ліворуч, потім проміжок праворуч. Один проміжок зайвий.',
-  fig:plane(big({y0:-5,y1:5,polys:[{pts:P,c:'--acc'}],marks:[MARK(A),MARK(B)]})),
-  L:[FX('f(x) &gt; 0'),FX('f(x) &lt; 0'),'функція зростає','функція спадає'],R:Rr,ans:corr.map(c=>Rr.indexOf(c)),
-  why:`Нуль функції: ${FX('x = '+mn(Z[0]))}. ${FX('f(x) &gt; 0')} там, де графік вище осі ${FX('Ox')}: ${pos}; ${FX('f(x) &lt; 0')} — нижче осі: ${neg}.<br>Графік піднімається (зростає) на ${inc}, опускається (спадає) на ${dec}.`}}
+/* з'єднай формулу з перетворенням */
+function qConnTr(){const a=R(2,4);const all=[
+  [FX(`y = f(x) + ${a}`),`перенесення на ${a} од. вгору`],[FX(`y = f(x) − ${a}`),`перенесення на ${a} од. вниз`],
+  [FX(`y = f(x + ${a})`),`перенесення на ${a} од. ліворуч`],[FX(`y = f(x − ${a})`),`перенесення на ${a} од. праворуч`],
+  [FX('y = −f(x)'),'симетрія відносно осі абсцис'],[FX('y = f(−x)'),'симетрія відносно осі ординат'],
+  [FX(`y = ${a}f(x)`),`розтяг від осі абсцис у ${a} рази`]];
+ const pairs=shuffle([pick(all.slice(0,2)),pick(all.slice(2,4)),all[4],pick([all[5],all[6]])]);
+ const extra=all.find(p=>!pairs.includes(p)&&(p===all[2]||p===all[3]||p===all[0]||p===all[1]));
+ const Rt=shuffle([...pairs.map(p=>p[1]),extra[1]]);
+ return{type:'connect',topic:'tr',tag:'з’єднай пари',q:`З’єднай кожну формулу з перетворенням графіка ${FX('y = f(x)')}: натисни формулу ліворуч, потім перетворення праворуч. Одне перетворення зайве.`,
+  L:pairs.map(p=>p[0]),R:Rt,ans:pairs.map(p=>Rt.indexOf(p[1])),why:pairs.map(p=>`${p[0]} — ${p[1]}`).join('; ')+'.'}}
 
-/* 8. Найбільше і найменше значення на відрізку */
-function qMinMax(){let a,m,n,p,q,f,inside;do{a=pick([1,-1]);m=R(-2,2);n=a>0?R(-4,0):R(0,4);inside=Math.random()<.65;
-  if(inside){p=m-R(1,2);q=m+R(2,3);if(Math.random()<.5){const t=p;p=2*m-q;q=2*m-t}}else{p=m+R(0,1);q=p+R(2,3);if(Math.random()<.5){const t=p;p=2*m-q;q=2*m-t}}
-  f=x=>a*(x-m)**2+n}while(Math.abs(p)>6||Math.abs(q)>6||[p,q].some(x=>Math.abs(f(x))>5));
- const vals=[f(p),f(q)].concat(inside?[n]:[]),hi=Math.max(...vals),lo=Math.min(...vals),b=-2*a*m,c=a*m*m+n;
- return{type:'num',topic:'vl',tag:'введення чисел',q:`На малюнку — графік функції ${FX(poly(a,b,c))} на відрізку ${IV('[',mn(p),mn(q),']')}. Знайди за графіком найбільше і найменше значення функції на цьому відрізку.`,
-  fig:plane(big({y0:-6,y1:6,curves:[{f,c:'--acc',from:p,to:q}],marks:[MARK([p,f(p)]),MARK([q,f(q)])]})),
-  form:`<span class="ln">${FX(SUB('y','max'))} = ${IN}</span><span class="ln">${FX(SUB('y','min'))} = ${IN}</span>`,ans:[hi,lo],
-  why:`Найвища точка графіка на відрізку має ординату ${mn(hi)}, найнижча — ${mn(lo)}.<br>${FX(`y(${mn(p)}) = ${mn(f(p))}`)}, ${FX(`y(${mn(q)}) = ${mn(f(q)) }`)}${inside?`, вершина ${PT(m,n)} лежить на відрізку`:(p===m||q===m?`, вершина ${PT(m,n)} — кінець відрізка`:`, вершина ${PT(m,n)} не належить відрізку`)}.<br>Відповідь: ${FX(SUB('y','max')+' = '+mn(hi))}, ${FX(SUB('y','min')+' = '+mn(lo))}.`}}
+/* вершина і вісь за формулою y = a(x − m)² + n */
+function qVertexForm(){const a=pick([1,-1,2,-2,3,-3]),m=pick([-4,-3,-2,-1,1,2,3,4]),n=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+ return{type:'num',topic:'qf',tag:'кілька полів',q:`Знайди координати вершини параболи ${FX(vform(a,m,n))} і рівняння її осі симетрії.`,
+  form:`<span class="ln">вершина: ${M('('+IN+';&nbsp;'+IN+')')}</span><span class="ln">вісь симетрії: ${FX('x = ')}${IN}</span>`,ans:[m,n,m],
+  why:`Парабола ${FX('y = a(x − m)² + n')} має вершину ${PT(I('m'),I('n'))}. Тут ${FX('m = '+mn(m))} (бо ${FX(m>0?`x − ${m}`:`x + ${-m} = x − (${mn(m)})`)}), ${FX('n = '+mn(n))}. Вершина ${PT(m,n)}, вісь симетрії ${FX('x = '+mn(m))}.`}}
 
-/* 9. Кілька відповідей: зростаючі лінійні функції */
-function qLinear(){let F;do{F=[];const used=new Set();while(F.length<6){const k=pick([-4,-3,-2,-1,1,2,3,4,0]),l=R(-5,5),rev=Math.random()<.35&&l;const key=k+';'+l;if(used.has(key)||(k===0&&F.some(f=>f.k===0)))continue;used.add(key);F.push({k,l,h:FX(lin(k,l,rev))})}}
- while(F.filter(f=>f.k>0).length<2||F.filter(f=>f.k>0).length>4||!F.some(f=>f.k<0));
- return{type:'multi',topic:'vl',tag:'кілька відповідей',q:'Познач <b>усі</b> функції, які <b>зростають</b> на всій області визначення.',opts:F.map(f=>f.h),ans:F.map((f,i)=>f.k>0?i:-1).filter(i=>i>=0),
-  why:`Лінійна функція ${FX('y = kx + l')} зростає, якщо ${FX('k &gt; 0')}, спадає, якщо ${FX('k &lt; 0')}, і стала, якщо ${FX('k = 0')}.<br>`+F.map(f=>`${f.h}: ${FX('k = '+mn(f.k))}${f.k>0?' — зростає':f.k<0?' — спадає':' — стала'}`).join('; ')+'.'}}
+/* найменше / найбільше значення */
+function qExtreme(){let a,x0,b,c,y0;do{a=pick([1,-1,2,-2]);x0=pick([-3,-2,-1,1,2,3]);b=-2*a*x0;c=R(-6,6);y0=a*x0*x0+b*x0+c}while(Math.abs(y0)>15||!c);
+ const w=a>0?'min':'max';
+ return{type:'num',topic:'qf',tag:'обчислення',q:`Знайди ${a>0?'найменше':'найбільше'} значення функції ${FX(poly(a,b,c))} і значення ${FX('x')}, при якому воно досягається.`,
+  form:`${FX(SUB('y',w)+' = ')}${IN} &nbsp;при&nbsp; ${FX('x = ')}${IN}`,ans:[y0,x0],
+  why:`${FX('a = '+mn(a))} ${a>0?'&gt;':'&lt;'} 0, вітки напрямлені ${a>0?'вгору':'вниз'}, тому ${a>0?'найменше':'найбільше'} значення — у вершині.<br>${X0} = ${FR(FX('−'+pp(b)),FX('2·'+pp(a)))} = ${FX(mn(x0))}; ${Y0} = ${FX('y('+mn(x0)+') = '+mn(y0))}.<br>Відповідь: ${FX(SUB('y',w)+' = '+mn(y0))} при ${FX('x = '+mn(x0))}.`}}
 
-/* 15. Вибір графіка за формулою */
-function qPickGraph(){let a,m,n;do{a=pick([1,-1]);m=pick([-2,-1,1,2]);n=pick([-3,-2,-1,1,2,3])}while(a>0&&n>1||a<0&&n<-1);
- const b=-2*a*m,c=a*m*m+n,cand=[[a,m,n],[-a,m,n],[a,-m,n],[a,m,-n]],o=shuffle([0,1,2,3]),LT='АБВГ';
- const mini=([A,M_,N])=>plane({x0:-5,x1:5,y0:-5,y1:5,cell:15,pad:12,small:1,curves:[{f:x=>A*(x-M_)**2+N,c:'--acc'}]});
- return{type:'choice',topic:'qf',tag:'вибір графіка',figs:1,q:`Який із малюнків — графік функції ${FX(poly(a,b,c))}?`,
-  opts:o.map((i,k)=>`<span class="gl">${LT[k]}</span>${mini(cand[i])}`),ans:o.indexOf(0),
-  why:`${FX('a = '+mn(a))} ${a>0?'&gt;':'&lt;'} 0, тому вітки напрямлені ${a>0?'вгору':'вниз'}.<br>${X0} = ${FR(FX('−'+pp(b)),FX('2·'+pp(a)))} = ${FX(mn(m))}<br>${Y0} = ${FX(`y(${mn(m)}) = ${mn(n)}`)}<br>Вершина ${PT(m,n)}. Правильний малюнок — ${LT[o.indexOf(0)]}.`}}
+/* кількість нулів */
+function qRoots(){const mk=k=>{const a=pick([1,-1,2,-2]);let b,c;
+  if(k===2){let r1,r2;do{r1=R(-5,5);r2=R(-5,5)}while(r1===r2);b=-a*(r1+r2);c=a*r1*r2}
+  else if(k===1){const r=R(-4,4);b=-2*a*r;c=a*r*r}
+  else{const m=R(-3,3),n=R(1,4)*Math.sign(a);b=-2*a*m;c=a*m*m+n}
+  return{a,b,c,k,D:b*b-4*a*c}};
+ const ks=shuffle([2,1,0,pick([2,1,0])]),rows=ks.map(mk),O=['2 нулі','1 нуль','0 нулів'];
+ return{type:'seg',topic:'qf',tag:'класифікація',q:'Скільки нулів має кожна функція? (Підказка: обчисли дискримінант.)',
+  rows:rows.map(r=>({st:FX(poly(r.a,r.b,r.c)),o:O,ans:2-r.k})),
+  why:rows.map((r,i)=>`${i+1}) ${FX('D = '+pp(r.b)+'² − 4·'+pp(r.a)+'·'+pp(r.c)+' = '+mn(r.D))} ${r.D>0?'&gt; 0 — 2 нулі':r.D===0?'— 1 нуль':'&lt; 0 — нулів немає'}`).join('<br>')}}
 
-function build(){return[qMatch(),qPoints(),qGroups(),qDomainF(),qDE(),qZeros(),qIntervals(),qMinMax(),qLinear(),qText(),qShiftPoly(),qWhichFormula(),qVertex(),qAxes(),qPickGraph(),qBuildParab(),qSigns(),qProps(),qOrder(),qTF()]}
+/* вибір параболи за формулою */
+function qPickParab(){const a=pick([1,-1]);let m,n;do{m=pick([-2,-1,1,2]);n=pick([-3,-2,-1,1,2,3])}while(a>0&&n>1||a<0&&n<-1);
+ const b=-2*a*m,c=a*m*m+n,P=(A,M,N)=>mini({curves:[{f:x=>A*(x-M)**2+N,c:'--m1'}]});
+ const cand=[[a,m,n],[a,-m,n],[-a,m,n],[a,m,-n]],ord=shuffle([0,1,2,3]),L=['А','Б','В','Г'];
+ return{type:'choice',topic:'qf',tag:'вибір графіка',two:1,g:1,q:`Який із малюнків А–Г є графіком функції ${FX(poly(a,b,c))}?`,
+  opts:ord.map((k,i)=>optFig(L[i],P(...cand[k]))),ans:ord.indexOf(0),
+  why:`${FX('a = '+mn(a))}, тому вітки напрямлені ${a>0?'вгору':'вниз'}. ${X0} = ${FR(FX('−'+pp(b)),FX('2·'+pp(a)))} = ${FX(mn(m))}, ${Y0} = ${FX('y('+mn(m)+') = '+mn(n))}, вершина ${PT(m,n)}. Правильна відповідь: ${L[ord.indexOf(0)]}.`}}
+
+function build(){return[qMatch(),qPoints(),qKpoint(),qDomRange(),qText(),qShiftPoly(),qWhichFormula(),qPickGraph(),qConnTr(),qVertexForm(),qVertex(),qExtreme(),qAxes(),qRoots(),qPickParab(),qBuildParab(),qSigns(),qProps(),qOrder(),qTF()]}
 
 /* ================= РУШІЙ ================= */
 let Q=[],cur=0,res=[],t0=0,tick=null,FIN=false;
@@ -482,7 +487,7 @@ const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;r
 
 const KP=`<div class="kp" id="kp">${['1','2','3','4','5','−','6','7','8','9','0','⌫'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div><div class="hint">Числа можна вводити кнопками або з клавіатури.</div>`;
 const T={
- choice:{html:q=>`<div class="opts${q.figs?' figs':q.two?' two':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="font-size:20px">${o}</button>`).join('')}</div>`},
+ choice:{html:q=>`<div class="opts${q.two?' two':''}${q.g?' g':''}">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="font-size:20px">${o}</button>`).join('')}</div>`},
  multi:{
   html:q=>`<div class="opts" style="grid-template-columns:${q.wide?'1fr':'repeat(auto-fill,minmax(150px,1fr))'}">${q.opts.map((o,i)=>`<button class="opt multi" data-i="${i}"><span class="box">${(q.sv.set||[]).includes(i)?'✓':''}</span><span>${o}</span></button>`).join('')}</div><div class="hint">Правильних відповідей може бути кілька.</div>`,
   init:q=>{q.sv.set=q.sv.set||[]},
@@ -519,7 +524,7 @@ const T={
   check:q=>q.rows.every((r,i)=>q.sv.segs[i]===r.ans),
   mark:(q,el)=>el.querySelectorAll('.seg .opt').forEach(x=>{const r=+x.dataset.r,j=+x.dataset.j;x.classList.remove('sel');if(j===q.rows[r].ans)x.classList.add('right');else if(q.sv.segs[r]===j)x.classList.add('wrong')})},
  connect:{
-  html:q=>`<div class="con${q.RL?' g2':''}"><div class="col">${q.L.map((t,i)=>`<button class="opt" data-l="${i}"><span>${t}</span><span class="pn"></span></button>`).join('')}</div><div class="col">${q.R.map((t,i)=>q.RL?`<button class="opt" data-rr="${i}" aria-label="${q.RL[i]}" style="flex-direction:column;align-items:stretch;gap:2px"><span style="display:flex;justify-content:space-between;align-items:center"><span class="gl">${q.RL[i]}</span><span class="pn"></span></span><span>${t}</span></button>`:`<button class="opt" data-rr="${i}"><span>${t}</span><span class="pn"></span></button>`).join('')}</div></div><div class="hint">Щоб розірвати пару, натисни ще раз на ${q.RL?'формулу':'властивість'} ліворуч.</div>`,
+  html:q=>`<div class="con${q.RL?' g2':''}"><div class="col">${q.L.map((t,i)=>`<button class="opt" data-l="${i}"><span>${t}</span><span class="pn"></span></button>`).join('')}</div><div class="col">${q.R.map((t,i)=>`<button class="opt" data-rr="${i}" aria-label="${q.RL?q.RL[i]:''}" style="flex-direction:column;align-items:stretch;gap:2px"><span style="display:flex;justify-content:space-between;align-items:center"><span class="gl">${q.RL?q.RL[i]:''}</span><span class="pn"></span></span><span>${t}</span></button>`).join('')}</div></div><div class="hint">Щоб розірвати пару, натисни на формулу ліворуч ще раз.</div>`,
   init:q=>{q.sv.pr=q.sv.pr||q.L.map(()=>null);q.sv.act=null},
   bind:(q,el,rd)=>{const Ls=[...el.querySelectorAll('[data-l]')],Rs=[...el.querySelectorAll('[data-rr]')];
    const paint=()=>{Ls.forEach((b,i)=>{const r=q.sv.pr[i],pn=b.querySelector('.pn');b.classList.toggle('act',q.sv.act===i);pn.textContent=r!=null?i+1:'';pn.style.background=r!=null?PCOL[i]:'transparent';b.style.borderColor=r!=null?PCOL[i]:''});
@@ -544,6 +549,16 @@ const T={
   ready:q=>q.sv.seq.length===q.items.length,
   check:q=>q.sv.seq.every((v,i)=>v===i),
   mark:q=>q.paint()},
+ /* покрокова побудова: поля, список і точки на сітці */
+ combo:{
+  html:q=>{let k=0;const f=q.form.replace(/\{(\d+)\}/g,(_,j)=>`<select data-r="${j}"><option value="">…</option>${q.sel[+j].o.map(o=>`<option>${o}</option>`).join('')}</select>`)
+    .replace(/\[\]/g,()=>{const i=k++;return `<input class="num" id="n${i}" inputmode="none" autocomplete="off" aria-label="поле ${i+1}">`});
+   return `<div class="calc"><div class="form" style="line-height:2.1">${f}</div>${KP}</div><div class="form">${q.step6}</div>`+T.pts.html(q)},
+  init:q=>{T.num.init(NQ(q));T.textsel.init(q);T.pts.init(PQ(q))},
+  bind:(q,el,rd,go)=>{T.num.bind(NQ(q),el,rd,go);T.textsel.bind(q,el,rd);T.pts.bind(PQ(q),el,rd)},
+  ready:q=>T.num.ready(NQ(q))&&T.textsel.ready(q)&&T.pts.ready(PQ(q)),
+  check:q=>T.num.check(NQ(q))&&T.textsel.check(q)&&T.pts.check(PQ(q)),
+  mark:(q,el)=>{T.num.mark(NQ(q),el);T.textsel.mark(q,el);T.pts.mark(PQ(q),el)}},
  /* побудова: поставити k точок у вузлах сітки */
  pts:{
   html:q=>`<div class="fig">${plane(Object.assign({},q.pl,{cls:'bsvg'}))}</div><div class="hint">Натисни на вузол сітки — з’явиться точка; натисни на неї ще раз — точка зникне. Поставлено точок: <b id="pc">0</b> з ${q.k}.</div><div class="actions"><button type="button" class="btn ghost sm" id="bclr">Стерти побудову</button></div>`,
@@ -562,6 +577,8 @@ const T={
   ready:q=>q.sv.pts.length===q.k,
   check:q=>q.ans.every(a=>q.sv.pts.some(p=>same(p,a))),
   mark:(q,el)=>{q.paint();const c=el.querySelector('#bclr');if(c)c.hidden=true}}};
+const NQ=q=>q._n&&q._n.__proto__===q?q._n:(q._n=Object.assign(Object.create(q),{ans:q.nans}));
+const PQ=q=>q._p&&q._p.__proto__===q?q._p:(q._p=Object.assign(Object.create(q),{ans:q.pans}));
 let warned=0;
 function show(){warned=0;drawBar();const q=Q[cur],t=T[q.type];q.sv=q.sv||{};if(t.init)t.init(q);const done=res[cur]!==null,last=cur===Q.length-1;
  main.innerHTML=`<div class="q"><div class="qn">Завдання ${cur+1} з ${Q.length} · ${TOP[q.topic]}<span class="tag">${q.tag}</span></div><div class="qt">${q.q}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}<div id="body">${t.html(q)}</div><div id="fb"></div>
@@ -587,7 +604,7 @@ function finish(){clearInterval(tick);FIN=true;drawBar();const sec=Math.floor((D
  const tops=Object.keys(TOP).map(k=>{const idx=Q.map((q,i)=>q.topic===k?i:-1).filter(i=>i>=0);if(!idx.length)return'';const ok=idx.filter(i=>res[i]).length;const p=ok/idx.length;
   return `<div class="tp"><span>${TOP[k]}</span><b>${ok} з ${idx.length}</b><div class="meter"><span class="${p>=.75?'':p>=.5?'mid':'low'}" style="width:${Math.max(4,p*100)}%"></span></div></div>`}).join('');
  const wrong=Q.map((q,i)=>res[i]?'':`<div>${i+1}. ${q.q}<br><i>${q.why}</i></div>`).join('');
- main.innerHTML=`<div class="q result"><div class="qn">Результат · ${NAME} · час ${fmt(sec)}</div><div id="send" style="width:100%"></div><div class="big">${g} ${word(g)}</div><div class="grade">${lvl}</div><div class="hint">Правильно виконано ${n} з ${t} завдань. Оцінку виставлено за 12-бальною шкалою.</div>
+ main.innerHTML=`<div class="q result"><div class="qn">Результат · ${NAME} · час ${fmt(sec)}</div><div id="send" style="width:100%"></div><div class="big">${g} ${word(g)}</div><div class="grade">${lvl}</div><div class="hint">Правильно виконано ${n} з ${t} завдань. Оцінка за 12-бальною шкалою: ${n} : ${t} · 12 ≈ ${g}.</div>
  <div class="topics"><div style="font-weight:700">За темами:</div>${tops}</div>
  ${wrong?`<div class="review"><div style="border:none;background:none;padding:0;font-weight:700">Над чим попрацювати:</div>${wrong}</div>`:''}
  <div class="actions"><button class="btn" id="again">Пройти ще раз (нові завдання)</button></div></div>`;
@@ -640,7 +657,7 @@ function finish(){clearInterval(tick);FIN=true;drawBar();const sec=Math.floor((D
  const _fin=finish;finish=function(){_fin();redraw()};
 })();
 /* ---------- надсилання: пошта + таблиця «Тести» ---------- */
-const TEACHER='snv.teacher@gmail.com',TEST='Підсумковий бліц «Функції»',SHEET_NAME='Бліц Функції (підсумковий)';
+const TEACHER='snv.teacher@gmail.com',TEST='Бліц «Графіки, перетворення, квадратична функція»',SHEET_NAME='Бліц Графіки і квадратична функція';
 const SHEET_URL="https://script.google.com/macros/s/AKfycbzM7TLQaL4Pd4VKw3tBYgg8lmwlguuL7gGlD-0XfF-MU4HF0yTYhQG2N1lDEceRM2819g/exec",SHEET_TOKEN="7b3f9c21e5a84d06";
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function devId(){let id=LS.get('pg_dev',null);if(!id){id='П-'+Math.random().toString(36).slice(2,7).toUpperCase();LS.set('pg_dev',id)}return id}
@@ -651,7 +668,7 @@ let NAME='';
 function intro(){clearInterval(tick);timer.textContent='0:00';bar.innerHTML='';
  main.innerHTML=`<div class="q"><div class="qt">Введи своє прізвище та ім’я</div>
  <input id="nm" class="name" type="text" autocomplete="name" maxlength="60" placeholder="Наприклад: Коваленко Оксана" value="${NAME.replace(/"/g,'&quot;')}">
- <div class="hint">Після останнього запитання результат автоматично надійде вчителю.</div><div class="fb" style="background:var(--acc-soft);color:var(--ink);font-size:16px"><b>Під час бліцу:</b>екран не гасне, поки сторінка відкрита;<br>не виходь зі сторінки: кожен перехід в іншу програму чи вкладку фіксується, і вчитель бачить, скільки разів і як довго тебе не було.</div><div id="nmfb"></div>
+ <div class="hint">Після останнього запитання результат автоматично надійде вчителю.</div><div id="nmfb"></div>
  <div class="actions"><button class="btn" id="begin">Почати бліц</button></div></div>`;
  const nm=document.getElementById('nm'),go=()=>{const v=nm.value.trim().replace(/\s+/g,' ');
   if(v.length<3||!/\s/.test(v)){document.getElementById('nmfb').innerHTML='<div class="fb bad">Напиши і прізвище, і ім’я.</div>';nm.focus();return}
@@ -660,17 +677,16 @@ function intro(){clearInterval(tick);timer.textContent='0:00';bar.innerHTML='';
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<sub>/g,'_');d.querySelectorAll('.vc').forEach(e=>e.textContent=e.textContent+'⃗');return d.textContent.replace(/\s+/g,' ').trim()};
 function report(n,sec){const when=new Date().toLocaleString('uk-UA');
  const hist=LS.get('pg_hist',[]);const prev=hist.map(h=>`${h.name} (${h.when}${h.test?', '+h.test:''}, ${h.g} б.)`);
- const g=gradeOf(n);hist.push({name:NAME,when,g,test:'Функції (підсумковий)'});LS.set('pg_hist',hist.slice(-20));
+ const g=gradeOf(n);hist.push({name:NAME,when,g,test:'Графіки, квадратична функція'});LS.set('pg_hist',hist.slice(-20));
  const others=[...new Set(hist.slice(0,-1).map(h=>h.name).filter(x=>x.toLowerCase()!==NAME.toLowerCase()))];
  const tops=Object.keys(TOP).map(k=>{const idx=Q.map((q,i)=>q.topic===k?i:-1).filter(i=>i>=0);return idx.length?`${TOP[k]}: ${idx.filter(i=>res[i]).length} з ${idx.length}`:''}).filter(Boolean).join('; ');
  const det=res.map((v,k)=>`${k+1}) ${v?'+':'−'}`).join(', ');
  const wr=Q.map((q,i)=>res[i]?'':`${i+1}${res[i]===null?' (без відповіді)':''}. ${plain(q.q)}`).filter(Boolean);
  return{'_subject':`${TEST}: ${NAME} — ${g} з 12`,'_template':'table','_captcha':'false',
-  'Учень':NAME,'Тест':TEST,'Оцінка':`${g} з 12`,'Бали':`${n} з ${Q.length}`,'Час виконання':fmt(sec),'Дата':when,'Завдання':det,'За темами':tops,'Помилки':wr.length?wr.join(' | '):'немає',
-  'Виходи зі сторінки':AW.n?`${AW.n} (${AW.list.map(fmt).join(', ')})`:'0','Час поза сторінкою':fmt(Math.round(AW.ms/1000)),'Розпочаті спроби':startsInfo(),
+  'Учень':NAME,'Тест':TEST,'Оцінка':`${g} з 12`,'Бали':`${n} з ${Q.length}`,'Час виконання':fmt(sec),'Виходи зі сторінки':AW.n?`${AW.n} (${AW.list.map(fmt).join(', ')})`:'0','Час поза сторінкою':fmt(Math.round(AW.ms/1000)),'Розпочаті спроби':startsInfo(),'Дата':when,'Завдання':det,'За темами':tops,'Помилки':wr.length?wr.join(' | '):'немає',
   'Пристрій':devLabel(),'Інші імена на цьому пристрої':others.length?others.join(', '):'немає','Попередні спроби на пристрої':prev.length?prev.join('; '):'немає'}}
 function toSheet(r){const data={};Object.keys(r).filter(k=>k[0]!=='_').forEach(k=>data[k]=r[k]);data['Бали (з 15)']=r['Бали'];
- const summary=`${TEST}: ${r['Учень']} — ${r['Оцінка']}, час ${r['Час виконання']}; ${r['Завдання']}; пристрій ${r['Пристрій']}; інші імена на пристрої: ${r['Інші імена на цьому пристрої']}; виходи зі сторінки: ${r['Виходи зі сторінки']}, поза сторінкою ${r['Час поза сторінкою']}; IP ${r['IP-адреса']}`;
+ const summary=`${TEST}: ${r['Учень']} — ${r['Оцінка']}, час ${r['Час виконання']}; ${r['Завдання']}; виходи зі сторінки: ${r['Виходи зі сторінки']} (${r['Час поза сторінкою']}); пристрій ${r['Пристрій']}; інші імена на пристрої: ${r['Інші імена на цьому пристрої']}; IP ${r['IP-адреса']}`;
  return fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:SHEET_TOKEN,test:TEST,sheet:SHEET_NAME,path:`Функції/${r['Учень']}/${r['Дата']}`,summary,data})}).then(x=>x.json()).then(j=>{if(j&&j.ok===false)throw new Error(j.error||'sheet');return true})}
 async function send(r){const st=document.getElementById('send');st.innerHTML='<div class="fb" style="background:var(--acc-soft);color:var(--acc)">Надсилаю результат вчителю…</div>';
  try{const c=new AbortController();setTimeout(()=>c.abort(),3500);const j=await(await fetch('https://api.ipify.org?format=json',{signal:c.signal})).json();r['IP-адреса']=j.ip}catch(e){r['IP-адреса']='не вдалося визначити'}
@@ -681,7 +697,6 @@ async function send(r){const st=document.getElementById('send');st.innerHTML='<d
  catch(e){if(await sh){st.innerHTML='<div class="fb ok"><b>Результат надіслано вчителю ✓</b></div>';return}
   const body=Object.keys(r).filter(k=>k[0]!=='_').map(k=>`${k}: ${r[k]}`).join('\n');
   st.innerHTML=`<div class="fb bad"><b>Не вдалося надіслати автоматично.</b>Натисни кнопку, щоб надіслати результат листом.<div class="actions" style="margin-top:8px"><a class="btn" href="mailto:${TEACHER}?subject=${encodeURIComponent(r._subject)}&body=${encodeURIComponent(body)}" style="text-decoration:none">Надіслати листом</a></div></div>`}}
-/* ---------- екран не гасне + облік виходів зі сторінки ---------- */
 const NOSLEEP='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMzbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAD6AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAl10cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAD6AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAA+gAAAAAAABAAAAAAHVbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAABAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABgG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAUBzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMACDxImSABAAVoy4PEyAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAVSAAAFUgAAABhzdHRzAAAAAAAAAAEAAAAEAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAEAAAAAQAAACRzdHN6AAAAAAAAAAAAAAAEAAACiQAAAAsAAAALAAAACgAAABRzdGNvAAAAAAAAAAEAAANjAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAArFtZGF0AAACcgYF//9u3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTMgZGVibG9jaz0xOi0zOi0zIGFuYWx5c2U9MHgxOjB4MTExIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0yLjAwOjAuNzAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS00IHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4yMACAAAAAD2WIhAXzn///D0UAAVefgAAAAAdBmjgL5zqAAAAAB0GaVAL5zqAAAAAGQZpgF851';
 const WAKE={lock:null,want:false,vid:null,
  async on(){this.want=true;if(this.lock)return;
@@ -701,8 +716,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)awayStart()
 addEventListener('blur',awayStart);addEventListener('focus',awayEnd);addEventListener('pagehide',awayStart);addEventListener('pageshow',awayEnd);
 document.addEventListener('pointerdown',()=>{if(WAKE.want&&!WAKE.lock&&(!WAKE.vid||WAKE.vid.paused))WAKE.on()},true);
 /* розпочаті спроби на цьому пристрої (перезавантаження сторінки = нова спроба з іншими завданнями) */
-function logStart(){const L=LS.get('pf_starts',[]).filter(x=>Date.now()-x.t<6*3600e3);L.push({t:Date.now(),name:NAME});LS.set('pf_starts',L.slice(-30))}
-function startsInfo(){const L=LS.get('pf_starts',[]).filter(x=>Date.now()-x.t<6*3600e3);return L.length<=1?'1 (лише ця)':`${L.length} за останні 6 год: `+L.map(x=>`${x.name} ${new Date(x.t).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}`).join(', ')}
+function logStart(){const L=LS.get('gk_starts',[]).filter(x=>Date.now()-x.t<6*3600e3);L.push({t:Date.now(),name:NAME});LS.set('gk_starts',L.slice(-30))}
+function startsInfo(){const L=LS.get('gk_starts',[]).filter(x=>Date.now()-x.t<6*3600e3);return L.length<=1?'1 (лише ця)':`${L.length} за останні 6 год: `+L.map(x=>`${x.name} ${new Date(x.t).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}`).join(', ')}
 const _start0=start;start=function(){Object.assign(AW,{on:true,n:0,ms:0,since:0,list:[]});WAKE.on();logStart();_start0()};
 const _finish0=finish;finish=function(){awayEnd();AW.on=false;WAKE.off();_finish0();
  const h=document.querySelector('.result .hint');if(h)h.insertAdjacentHTML('afterend',`<div class="hint">Виходів зі сторінки під час роботи: <b>${AW.n}</b>${AW.n?` (загалом ${fmt(Math.round(AW.ms/1000))})`:''}.</div>`)};
