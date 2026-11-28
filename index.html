@@ -313,7 +313,7 @@ function qAxes(){let a,r1,r2;do{a=pick([1,-1]);r1=R(-5,4);r2=R(r1+1,5)}while(r1=
  const b=-a*(r1+r2),c=a*r1*r2,D=b*b-4*a*c,sd=Math.sqrt(D);
  return{type:'num',topic:'qf',tag:'кілька полів',q:`Знайди координати точок перетину графіка функції ${FX(poly(a,b,c))} з осями координат.`,
   form:`<span class="ln">з віссю ${FX('Oy')}: ${M('(0;&nbsp;'+IN+')')}</span><span class="ln">з віссю ${FX('Ox')}: ${M('('+IN+';&nbsp;0)')} і ${M('('+IN+';&nbsp;0)')}</span>`,ans:[c,r1,r2],
-  hint:'Абсциси точок перетину з віссю Ox записуй у порядку зростання.',
+  exp:v=>v[1]===r2&&v[2]===r1?[c,r2,r1]:[c,r1,r2],
   why:`З віссю ${FX('Oy')}: ${FX('x = 0')}, ${FX('y = c = '+mn(c))}, точка ${PT(0,c)}.<br>З віссю ${FX('Ox')}: ${FX('y = 0')}, ${FX(poly(a,b,c).slice(4)+' = 0')};<br>${FX('D = '+pp(b)+'² − 4·'+pp(a)+'·'+pp(c)+' = '+mn(D))};<br>${FX(SUB('x','1')+' = ')}${FR(FX(mn(-b)+' − '+sd),FX(mn(2*a)))} = ${FX(mn(a>0?r1:r2))}, ${FX(SUB('x','2')+' = ')}${FR(FX(mn(-b)+' + '+sd),FX(mn(2*a)))} = ${FX(mn(a>0?r2:r1))}.<br>Відповідь: ${PT(0,c)}, ${PT(r1,0)}, ${PT(r2,0)}.`}}
 
 /* 8. Побудова: вершина і точки параболи */
@@ -506,8 +506,8 @@ const T={
     if(k==='⌫')v=v.slice(0,-1);else if(k==='−')v=v.startsWith('−')||v.startsWith('-')?v.slice(1):'−'+v;else if(v.replace(/[−-]/,'').length<3)v+=k;
     x.value=v;q.sv.vals[act]=v;rd();})},
   ready:q=>q.sv.vals.every(v=>!isNaN(numv(v))),
-  check:q=>q.ans.every((a,i)=>numv(q.sv.vals[i])===a),
-  mark:(q,el)=>{el.querySelectorAll('input.num').forEach((x,i)=>{x.classList.remove('act');const ok=numv(x.value)===q.ans[i];x.classList.add(ok?'right':'wrong');x.readOnly=true;if(!ok)x.title='Правильно: '+q.ans[i]});el.querySelectorAll('#kp button').forEach(b=>b.disabled=true)}},
+  check:q=>{const v=q.sv.vals.map(numv),e=q.exp?q.exp(v):q.ans;return e.every((a,i)=>v[i]===a)},
+  mark:(q,el)=>{const E=q.exp?q.exp(q.sv.vals.map(numv)):q.ans;el.querySelectorAll('input.num').forEach((x,i)=>{x.classList.remove('act');const ok=numv(x.value)===E[i];x.classList.add(ok?'right':'wrong');x.readOnly=true;if(!ok)x.title='Правильно: '+E[i]});el.querySelectorAll('#kp button').forEach(b=>b.disabled=true)}},
  textsel:{
   html:q=>`<div class="tx">${q.html.replace(/\{(\d+)\}/g,(_,k)=>`<select data-r="${k}" aria-label="пропуск ${+k+1}"><option value="">…</option>${q.sel[+k].o.map(o=>`<option>${o}</option>`).join('')}</select>`)}</div>`,
   init:q=>{q.sv.m=q.sv.m||[]},
